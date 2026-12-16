@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1edf0">
+  <meta name="description" content="Make a glossy, sticker-covered digital letter with lipstick stamps and a personalized magazine-cover ending.">
+  <title>Kissogram — your letter, in gloss</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="studio">
+    <header class="masthead">
+      <a class="wordmark" href="./">KISSOGRAM<span>the digital letter studio</span></a>
+      <div class="mast-actions"><span class="issue-label">ISSUE 02 · LOVE NOTES</span><button id="share-button" class="chrome-button" type="button">Share <span>↗</span></button></div>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">YOUR VERY OWN LITTLE LOVE LETTER</p>
+      <h1>Make it <span>glossy.</span></h1>
+      <p>Write something sweet. Stamp it with a kiss. Send it off like your favorite page from a sticker diary.</p>
+    </section>
+    <section class="workbench" aria-label="Digital letter editor">
+      <aside class="tools">
+        <div class="tool-group">
+          <label for="nickname">TO</label>
+          <input id="nickname" maxlength="32" placeholder="Their nickname" autocomplete="off">
+        </div>
+        <div class="tool-group">
+          <label for="letter-text">YOUR LETTER</label>
+          <textarea id="letter-text" maxlength="500" rows="5" placeholder="Hey you,&#10;&#10;I was just thinking about…"></textarea>
+          <span class="counter" id="text-counter">0 / 500</span>
+        </div>
+        <div class="tool-group">
+          <span class="tool-label">PICK YOUR LIPSTICK</span>
+          <div class="color-picks" role="group" aria-label="Lipstick stamp colors">
+            <button type="button" class="color-pick active" data-color="#e84d74" aria-label="Cherry pink" aria-pressed="true"></button>
+            <button type="button" class="color-pick" data-color="#b83d5e" aria-label="Berry red" aria-pressed="false"></button>
+            <button type="button" class="color-pick" data-color="#9d5a92" aria-label="Orchid purple" aria-pressed="false"></button>
+            <button type="button" class="color-pick" data-color="#df785f" aria-label="Coral peach" aria-pressed="false"></button>
+          </div>
+          <button type="button" id="add-kiss" class="tool-button">Add a kiss stamp <span>＋</span></button>
+          <button type="button" id="add-sticker" class="tool-button sticker-button">Add a glossy sticker <span>✦</span></button>
+        </div>
+        <div class="tool-group">
+          <span class="tool-label">PAPER MOOD</span>
+          <div class="paper-picks" role="group" aria-label="Letter paper background">
+            <button type="button" data-paper="pink" class="paper-pick active" aria-label="Pink paper" aria-pressed="true"></button>
+            <button type="button" data-paper="silver" class="paper-pick" aria-label="Silver paper" aria-pressed="false"></button>
+            <button type="button" data-paper="white" class="paper-pick" aria-label="Glossy white paper" aria-pressed="false"></button>
+            <button type="button" data-paper="black" class="paper-pick" aria-label="Black paper" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="tool-group stamp-tools">
+          <span class="tool-label">SELECTED STAMP</span>
+          <div class="transform-controls">
+            <button type="button" id="rotate-stamp" aria-label="Rotate selected stamp">↻</button>
+            <button type="button" id="shrink-stamp" aria-label="Make selected stamp smaller">−</button>
+            <button type="button" id="grow-stamp" aria-label="Make selected stamp larger">＋</button>
+            <button type="button" id="remove-stamp" aria-label="Remove selected stamp">×</button>
+          </div>
+          <div class="history-controls"><button type="button" id="undo" aria-label="Undo">↶ Undo</button><button type="button" id="redo" aria-label="Redo">Redo ↷</button></div>
+        </div>
+      </aside>
+      <div class="magazine-area">
+        <div class="magazine" id="magazine">
+          <article class="letter-page" id="letter-page" aria-label="Your letter preview">
+            <div class="chrome-rule"></div>
+            <p class="letter-edition">A KISSOGRAM ORIGINAL <span>✦</span></p>
+            <p class="letter-to" id="letter-to">A NOTE FOR YOU</p>
+            <p class="letter-content" id="letter-preview">Hey you,<br><br>I was just thinking about how lucky I am to know you.<br><br>Sending a little something your way.</p>
+            <p class="letter-signoff">xoxo, <span id="signoff-name">your secret admirer</span></p>
+            <div class="stamp-layer" id="stamp-layer" aria-label="Decorative stamps"></div>
+            <span class="paper-corner" aria-hidden="true">K.</span>
+          </article>
+          <article class="back-cover" id="back-cover" aria-label="Personalized magazine back cover">
+            <p class="cover-kicker">THE FEEL-GOOD ISSUE</p><p class="cover-title">YOU'RE<br>THE<br>WHOLE<br>VIBE.</p>
+            <span class="cover-star">✦</span><p class="cover-for">MADE JUST FOR<br><strong id="cover-name">SOMEONE SPECIAL</strong></p>
+            <p class="cover-footer">KISSOGRAM · A LITTLE NOTE, WITH LOVE</p>
+          </article>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="chrome-button" id="flip-page">Flip to the back cover ↻</button>
+          <button type="button" class="chrome-button" id="download-letter">Download letter ↓</button>
+        </div>
+        <p class="editor-hint" id="editor-status" role="status">Tap a stamp to select it; drag it anywhere on the page.</p>
+      </div>
+    </section>
+    <footer><span>A little paper, a little gloss, a lot of heart.</span><span>Links are readable, not private. Keep secrets out.</span></footer>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <form method="dialog" class="dialog-close-form"><button type="submit" class="dialog-close" aria-label="Close dialog">×</button></form>
+    <p class="eyebrow">PASS IT ALONG</p><h2 id="share-title">Send the letter.</h2>
+    <p>The link includes your note, nickname, colors, and sticker positions. Anyone with the link can read it.</p>
+    <button id="copy-link" type="button" class="chrome-button">Copy letter link ↗</button>
+    <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
